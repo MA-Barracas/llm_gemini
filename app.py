@@ -32,12 +32,15 @@ Pregunta del usuario:
 {user_prompt}
 """
 
-    response = client.models.generate_content(
-        model=GEMINI_MODEL,
-        contents=full_prompt,
-        max_tokens=1000
-    )
+    from google.genai import types
 
+    response = client.models.generate_content(
+    model=GEMINI_MODEL,
+    contents=full_prompt,
+    config=types.GenerateContentConfig(
+        max_output_tokens=1000
+    )
+)
     return (response.text or "").strip()
 
 
